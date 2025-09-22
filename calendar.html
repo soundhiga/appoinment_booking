@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Counselor Calendar</h2>
+  <table border="1">
+    <tr>
+      <th>Pseudonym</th>
+      <th>Counselor</th>
+      <th>Slot</th>
+    </tr>
+    {% for b in bookings %}
+      <tr>
+        <td>{{ b.pseudonym }}</td>
+        <td>{{ b.counselor_id }}</td>
+        <td>{{ b.slot_time }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+{% endblock %}

@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  .booking-container {
+    max-width: 700px;
+    margin: auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  }
+
+  h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #333;
+  }
+
+  form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+  }
+
+  form input, form select, form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+  }
+
+  form textarea { resize: vertical; height: 100px; }
+
+  .btn-submit {
+    background-color: #6ca0dc;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    display: block;
+    margin: auto;
+  }
+
+  .btn-submit:hover {
+    background-color: #5b8aca;
+    transform: scale(1.03);
+  }
+
+  .booked-slots {
+    background: #f0f4f8;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+  }
+
+  .booked-slots h4 {
+    margin-bottom: 10px;
+    color: #333;
+  }
+
+  .booked-slots ul {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .booked-slots li {
+    background-color: #ffe0e0; /* soft red */
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+  }
+</style>
+
+<div class="booking-container">
+  <h2>Book a Counseling Slot</h2>
+
+  <!-- Already booked slots -->
+  {% if bookings %}
+    <div class="booked-slots">
+      <h4>Already booked slots for {{ selected_counselor.name if selected_counselor else 'selected counselor' }}:</h4>
+      <ul>
+        {% for b in bookings %}
+          <li>{{ b.slot_time }} - {{ b.pseudonym }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <form method="POST">
+    <label for="pseudonym">Student Name / Pseudonym</label>
+    <input type="text" name="pseudonym" id="pseudonym" required>
+
+    <label for="reg_no">Registration Number (Optional)</label>
+    <input type="text" name="reg_no" id="reg_no">
+
+    <label for="counselor">Select Counselor</label>
+    <select name="counselor" id="counselor" required>
+      <option value="">-- Select --</option>
+      {% for c in counselors %}
+        <option value="{{ c.id }}">{{ c.name }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="reason">Reason for Meeting</label>
+    <textarea name="reason" id="reason" placeholder="Briefly describe why you want to meet..." required></textarea>
+
+    <label for="slot_time">Preferred Date & Time</label>
+    <input type="datetime-local" name="slot_time" id="slot_time" required>
+
+    <button class="btn-submit" type="submit">Confirm Booking</button>
+  </form>
+</div>
+{% endblock %}
